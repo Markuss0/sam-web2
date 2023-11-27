@@ -1,0 +1,31 @@
+.login {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .login label {
+    text-align: left;
+    display: block;
+  }
+  .login h2 {
+    font-size: 20px;
+    color: red;
+    margin-bottom: 30px;
+  }
+  .login input, .login textarea, .login select {
+    width: 100%;
+    padding: 6px 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    display: block;
+  }
+  .login button {
+    background: bisque;
+    color: black;
+    border: 2;
+    padding: 18px;
+    border-radius: 18px;
+    cursor: pointer;
+  }
+  

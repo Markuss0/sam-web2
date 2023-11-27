@@ -1,0 +1,91 @@
+.price {
+  padding: 10px 16px;
+  margin: 20px 0;
+  border-bottom: 1px solid #fafafa;
+  display: grid;
+  grid-template-columns: 1fr; /* Create a single column grid */
+  justify-content: center; /* Horizontally center the children */
+  align-items: center; /* Vertically center the children */
+  height: 50vh; 
+  background-color: lightgray;
+  margin-left: 5px;
+  margin-right: 5px;
+  width: 400px;
+  border-radius: 50px;
+}
+.price:hover {
+  box-shadow: 1px 3px 5px rgba(0,0,0,0.1);
+}
+
+.prices {
+  display: flex;
+  justify-content: center; /* Horizontally center the children */
+  align-items: center; /* Vertically center the children */
+}
+
+.price h2 {
+  color: #807262;
+  font-size: 50px;
+  text-align: center;
+}
+
+.price h1 {
+  font-size: 60px;
+  text-align:center;
+}
+
+.price p {
+  font-size: 25px;
+}
+
+.setAbo {
+  background-color: white;
+  border-style: solid;
+  border-color: lightgreen;
+  border-radius: 50px;
+}
+.expiredAbo {
+  background-color: white;
+  border-style: solid;
+  border-color: red;
+  border-radius: 50px;
+}
+
+.setAbo h2 {
+  color: lightgreen;
+  font-size: 40px;
+  text-align: center;
+}
+.expiredAbo h2 {
+  color: red;
+  font-size: 40px;
+  text-align: center;
+}
+
+.setAbo2 {
+  background-color: lightgreen;
+  border-style: solid;
+  border-color: white;
+  border-radius: 50px;
+}
+
+.setAbo2 h2 {
+  color: white;
+  font-size: 40px;
+  text-align: center;
+}
+
+.setAbo2:hover {
+  box-shadow: 1px 3px 5px rgba(0,0,0,0.1);
+  transform: scale(1.05);
+}
+.price a {
+  color: white;
+  font-size: 40px;
+  text-align: center;
+  background-color: lightgreen;
+  border-radius: 50px;
+  border-color: white;
+  border-style: solid;
+  text-decoration: none;
+}

@@ -1,0 +1,50 @@
+.register {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .register label {
+    text-align: left;
+    display: block;
+  }
+  .register h2 {
+    font-size: 20px;
+    color: red;
+    margin-bottom: 30px;
+  }
+  .register input, .register textarea, .register select {
+    width: 100%;
+    padding: 6px 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    display: block;
+  }
+  .register button {
+    background: bisque;
+    color: black;
+    border: 2;
+    padding: 18px;
+    border-radius: 18px;
+    cursor: pointer;
+  }
+  .red-asterisk {
+    color: red;
+    font-weight: bold;
+  }
+  .register div {
+    text-align: left;
+  }
+  .example {
+    border: 1px solid #000; /* You can adjust the border color and width as needed */
+    padding: 10px; /* Optional: Add padding to the div */
+    text-align: right;
+  }
+  .explanation {
+    background: bisque;
+    color: black;
+    border: 2;
+    padding: 18px;
+    border-radius: 18px;
+    cursor: pointer;
+  }

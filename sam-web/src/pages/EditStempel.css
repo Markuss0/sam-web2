@@ -1,0 +1,97 @@
+.edit-stempel {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .edit-stempel label {
+    text-align: left;
+    display: block;
+  }
+  .edit-stempel h2 {
+    font-size: 20px;
+    color: red;
+    margin-bottom: 30px;
+  }
+  .edit-stempel input, .edit-stempel textarea, .edit-stempel select {
+    width: 100%;
+    padding: 6px 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    display: block;
+  }
+  .edit-stempel button {
+    background: bisque;
+    color: black;
+    border: 2;
+    padding: 18px;
+    border-radius: 18px;
+    cursor: pointer;
+  }
+  .image-container {
+    display: grid;
+    /* Adjust the number of columns as needed */
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;/* Adjust the gap between images as needed */
+  }
+
+
+
+  .image-item {
+    margin-right: 4px;
+    margin-left: 4px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    height: 80px;
+    width: 80px;
+    /* Add your styling here */
+  }
+  .image-item-selected {
+    margin-right: 0px;
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    height: 80px;
+    width: 80px;
+    border: 4px solid red;
+    
+  }
+
+
+  .icon-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* Adjust the width as needed */
+    gap: 10px; /* Adjust the gap between children as needed */
+  }
+
+  .parent {
+    display: flex;
+    justify-content: center; /* Horizontally center the children */
+    align-items: center; /* Vertically center the children */
+  }
+  .example{
+    position: relative;
+    display: flex;
+    justify-content: center; /* Horizontally center the children */
+    align-items: center; /* Vertically center the children */
+    margin-right: 20%;
+    margin-left: 100px;
+
+    height: 80px;
+    width: 80px;
+    border-style: none;
+    /* Add your styling here */
+  }
+
+  .img-background {
+    border-radius: 10% 
+  }
+  
+
+  .img-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+

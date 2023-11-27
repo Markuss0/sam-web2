@@ -1,0 +1,44 @@
+* {
+    margin: 0;
+    color: #333;
+}
+
+.navbar {
+    background-color:bisque;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.title {
+    color:darkcyan;
+    font-size: 30pt;
+    text-decoration: none;
+    font-weight: bold;
+}
+.navbar h1 {
+    margin-left: 20px;
+}
+
+.navbar .links {
+    margin-left: auto;
+}
+
+.navbar a {
+    margin-left: 16px;
+    text-decoration: none;
+    padding: 6px;
+    font-size: 20pt;
+}
+
+.navbar a:hover {
+    color: darkcyan;
+        
+}
+
+.navbar .links img {
+    position: relative; /* Declared position allows for location changes */
+    top: 10px; /* Moves the image 2px closer to the top of the page */
+}
