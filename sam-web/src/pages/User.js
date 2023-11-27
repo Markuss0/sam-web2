@@ -47,7 +47,7 @@ function User() {
     useEffect(() => {
         if(email)
         {
-            fetch(`http://localhost:3001/api/getlokal?email=${email}`)
+            fetch(`/api/getlokal?email=${email}`)
             .then((response) => {
                 if (!response.ok) {
                     setError("Verbindungsfehler1")
