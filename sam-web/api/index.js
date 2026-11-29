@@ -1,30 +1,14 @@
-// server.js (Node.js server)
 const express = require('express');
-const mysql = require('mysql');
-const bodyParser = require('body-parser');
+const cors = require('cors');
+const { databaseConfig } = require('./database');
 
-const app = express();
-const cors = require('cors')
-
-// Create a MySQL connection
-const con = mysql.createConnection({
-  host: "database-3.clkchychrc0v.eu-central-1.rds.amazonaws.com",
-    user: "admin",
-    password: "",
-    database: "stempel_qard"
-});
-
-// Connect to the database
-con.connect((err) => {
-  if (err) throw err;
-  console.log('Connected to MySQL database');
-});
-
-app.use(bodyParser.json());
-app.use(cors())
+function createApp(con) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '100kb' }));
+  app.use(cors({ origin: process.env.SAM_CORS_ORIGIN || 'http://localhost:3000' }));
 
 app.post('/api/insertlokale', (req, res) => {
-  console.log(req)
   const { lokalid,lokalname,costring,description,logo,pointsPerCent,facebook,instagram,email, lokaltype} = req.body;
   const sql = 'INSERT INTO Lokale (ID,Name,GPS,Beschreibung,LogoURL,PunktePerCent,Facebook,Instagram, Email, Abo, SubscriptionID, Lokaltyp) VALUES(?, ?, ?, ?, ?, ?, ?, ?,?, ?, ?, ?)';
 
@@ -318,25 +302,38 @@ app.get("/api/getlokal/", (req,res)=>{
     });
 
 
-    app.post('/api/updateabo/', (req, res) => {
-      const { abo, subscriptionID, email} = req.body;
-    
-      // Replace 'YourTableName' and 'YourPrimaryKey' with your table name and primary key
-      const sql = 'UPDATE Lokale SET Abo = ?, SubscriptionID = ? WHERE Email = ?';
-      // Replace 'your-primary-key-value' with the actual primary key value
-      con.query(sql, [abo, subscriptionID, email], (err, result) => {
-        if (err) {
-          console.error(err);
-          res.status(500).json({ success: false, message: 'Error updating data' });
-        } else {
-          
-          res.json({ success: true, message: 'Data updated successfully' });
-        }
-      });
-    });
-
-// Listen on a port
-const port = process.env.PORT || 3001;
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
+// Subscription changes stay disabled until ownership and provider confirmation
+// are checked by an authenticated server integration.
+app.post('/api/updateabo/', (_req, res) => {
+  res.status(503).json({
+    code: 'PAYMENTS_DISABLED',
+    error: 'Abonnements sind derzeit nicht verfügbar.',
+  });
 });
+
+  return app;
+}
+
+function startServer() {
+  const mysql = require('mysql');
+  const connection = mysql.createConnection(databaseConfig());
+  connection.connect((error) => {
+    if (error) {
+      console.error('Database connection failed; check the server configuration.');
+      connection.destroy();
+      process.exitCode = 1;
+      return;
+    }
+    const port = Number(process.env.PORT || 3001);
+    // The legacy data endpoints still need authorization before public hosting.
+    createApp(connection).listen(port, '127.0.0.1', () => {
+      console.log(`SAM API listening on http://127.0.0.1:${port}`);
+    });
+  });
+}
+
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = { createApp, startServer };

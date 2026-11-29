@@ -9,7 +9,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import User from './pages/User';
 import EditStempel from './pages/EditStempel';
-import PayPalButton  from './components/PayPalBtn'
+import { firebaseConfigured } from './firebase';
 import Logout from './pages/Logout';
 import EditSocials from './pages/EditSocials';
 import StempelStatistik from './pages/StempelStatistik';
@@ -17,9 +17,16 @@ import StempelStatistik from './pages/StempelStatistik';
 
 
 function App() {
+  if (!firebaseConfigured) {
+    return (
+      <main>
+        <h1>SAM</h1>
+        <p>Diese Demo ist noch nicht eingerichtet. Anmeldung und Händlerfunktionen sind derzeit nicht verfügbar.</p>
+      </main>
+    );
+  }
   return (
     <Router>
-        <div className='paypal-hidden'><PayPalButton/></div>
         <Navbar/>
         <Routes>
             <Route path="/" exact Component={Home} />
