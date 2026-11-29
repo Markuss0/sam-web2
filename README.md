@@ -33,6 +33,8 @@ In `.env` ausschließlich Werte für eine eigene Entwicklungsumgebung eintragen.
 
 `REACT_APP_FIREBASE_*` sind öffentliche Firebase-Webkonfigurationswerte. Alle `REACT_APP_*`-Werte landen im Browserbundle. **Dort gehören keine Datenbank-Passwörter, Service-Account-Schlüssel, OAuth-Client-Secrets oder privaten Tokens hinein.** Firebase-Regeln und API-Key-Restriktionen im eigenen Projekt separat konfigurieren.
 
+Die optionale Adresssuche verwendet `OPENCAGE_API_KEY` ausschließlich im lokalen Server. Ohne eigenen Server-Key liefert sie HTTP 503 und sendet keine Provideranfrage. Der frühere OpenCage-Key im Browsercode wurde entfernt; auch dieser veröffentlichte Wert darf nicht wiederverwendet werden. Die Suchroute ist nur für die lokale Entwicklung vorgesehen und benötigt vor öffentlicher Freigabe Authentifizierung und ein Rate-Limit.
+
 Für das Frontend:
 
 ```powershell

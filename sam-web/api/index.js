@@ -1,12 +1,21 @@
 const express = require('express');
 const cors = require('cors');
 const { databaseConfig } = require('./database');
+const { geocodeAddress } = require('./geocoding');
 
 function createApp(con) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '100kb' }));
   app.use(cors({ origin: process.env.SAM_CORS_ORIGIN || 'http://localhost:3000' }));
+
+app.get('/api/geocode', async (req, res) => {
+  try {
+    res.json(await geocodeAddress(req.query.address));
+  } catch (error) {
+    res.status(error.status || 502).json({ error: error.message });
+  }
+});
 
 app.post('/api/insertlokale', (req, res) => {
   const { lokalid,lokalname,costring,description,logo,pointsPerCent,facebook,instagram,email, lokaltype} = req.body;

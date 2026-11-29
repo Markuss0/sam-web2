@@ -239,9 +239,9 @@ function Register() {
    
 
     const geocodeAddress = (address) => {
-        const apiKey = '';
-        fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(address)}&key=${apiKey}`)
+        fetch(`http://localhost:3001/api/geocode?address=${encodeURIComponent(address)}`)
         .then(res => {
+            if (!res.ok) throw new Error('Address search is unavailable');
             return res.json();
         })
         .then(data => {
